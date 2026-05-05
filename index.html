@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Varun Kabra - Gen AI & Data Engineer</title>
+<meta name="description" content="Varun Kabra - Gen AI Engineer at Goldman Sachs. Production-grade LLM systems, RAG pipelines, scalable data engineering."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800;900&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#050507;
+  --s1:#080810;
+  --s2:#0e0e18;
+  --s3:#14141f;
+  --border:rgba(255,255,255,0.05);
+  --bh:rgba(255,255,255,0.09);
+  --tp:#f0ecf8;
+  --ts:rgba(240,236,248,0.48);
+  --tm:rgba(240,236,248,0.22);
+  --gold:#c8a96e;
+  --gold2:#e8c88a;
+  --gd:rgba(200,169,110,0.1);
+  --ge:rgba(200,169,110,0.05);
+  --teal:#3dd9c5;
+  --violet:#7c6cdc;
+  --vd:rgba(124,108,220,0.12);
+  --FD:'Geist',sans-serif;
+  --FM:'Geist Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--tp);font-family:var(--FD);overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--teal))}
+
+/* ── CURSOR ── */
+#cur{position:fixed;pointer-events:none;z-index:9999;width:10px;height:10px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%);transition:width .2s,height .2s,background .3s;mix-blend-mode:screen}
+#cur-r{position:fixed;pointer-events:none;z-index:9998;width:36px;height:36px;border-radius:50%;border:1px solid rgba(200,169,110,.3);transform:translate(-50%,-50%);transition:width .5s cubic-bezier(.16,1,.3,1),height .5s cubic-bezier(.16,1,.3,1),border-color .3s}
+body:has(a:hover) #cur,body:has(button:hover) #cur{width:6px;height:6px;background:var(--teal)}
+body:has(a:hover) #cur-r,body:has(button:hover) #cur-r{width:56px;height:56px;border-color:rgba(61,217,197,.6)}
+
+/* ── GLOBAL CANVAS BG ── */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── SCAN LINE OVERLAY ── */
+#scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);animation:scanmove 8s linear infinite}
+@keyframes scanmove{0%{background-position:0 0}100%{background-position:0 100px}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:28px 64px;transition:all .4s}
+nav.stuck{background:rgba(5,5,7,.88);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-bottom:1px solid var(--border);padding:16px 64px}
+.nav-logo{font-family:var(--FM);font-size:13px;color:var(--gold);text-decoration:none;letter-spacing:.1em;position:relative}
+.nav-logo::after{content:'';position:absolute;bottom:-3px;left:0;width:100%;height:1px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.nav-logo:hover::after{transform:scaleX(1)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:var(--FM);font-size:11px;color:var(--ts);text-decoration:none;letter-spacing:.14em;text-transform:uppercase;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--tp)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--FM);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--black);background:var(--gold);text-decoration:none;padding:9px 22px;border-radius:2px;cursor:none;transition:box-shadow .25s,transform .2s;position:relative;overflow:hidden}
+.nav-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);opacity:0;transition:opacity .2s}
+.nav-cta:hover{box-shadow:0 0 30px rgba(200,169,110,.5);transform:translateY(-1px)}
+.nav-cta:hover::before{opacity:1}
+
+/* ── HERO ── */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 64px 80px;z-index:2;overflow:hidden}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--FM);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(61,217,197,.2);background:rgba(61,217,197,.05);padding:7px 18px;border-radius:100px;margin-bottom:36px;opacity:0;animation:fup .8s .1s forwards;width:fit-content}
+.hero-pill::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 8px var(--teal);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 8px var(--teal)}50%{opacity:.3;box-shadow:none}}
+.hero-h1{font-size:clamp(48px,6.8vw,96px);font-weight:900;line-height:.98;letter-spacing:-.04em;max-width:820px;opacity:0;animation:fup .9s .3s forwards}
+.hero-h1 .dim{font-weight:200;color:var(--ts)}
+.hero-h1 .accent{color:var(--gold);position:relative;display:inline-block}
+.hero-h1 .accent::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));animation:lineGrow 1s 1.2s both}
+@keyframes lineGrow{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+.hero-sub{margin-top:32px;max-width:500px;font-size:16px;line-height:1.78;color:var(--ts);font-weight:300;opacity:0;animation:fup .9s .5s forwards}
+.hero-btns{margin-top:44px;display:flex;gap:16px;align-items:center;opacity:0;animation:fup .9s .7s forwards}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--black);padding:13px 28px;font-family:var(--FM);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:2px;cursor:none;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.3),transparent);opacity:0;transition:opacity .2s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(200,169,110,.45)}
+.btn-p:hover::before{opacity:1}
+.btn-s{display:inline-flex;align-items:center;gap:8px;color:var(--ts);font-family:var(--FM);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;transition:color .2s}
+.btn-s:hover{color:var(--tp)}
+.btn-s svg{transition:transform .2s}
+.btn-s:hover svg{transform:translateX(4px)}
+.hero-stats{margin-top:72px;padding-top:40px;border-top:1px solid var(--border);display:flex;gap:56px;opacity:0;animation:fup .9s .9s forwards}
+.stat-n{font-size:38px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.stat-n .a{color:var(--gold)}
+.stat-l{font-family:var(--FM);font-size:10px;color:var(--tm);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+@keyframes fup{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO 3D SCENE ── */
+#hero-scene{position:absolute;right:0;top:0;width:50%;height:100%;pointer-events:none;z-index:1}
+#main-canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ── FLOATING ORBIT RING (CSS) ── */
+.orbit-container{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:360px;height:360px;pointer-events:none;opacity:0;animation:fup 1.2s .8s forwards}
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid;animation:spin linear infinite}
+.or1{inset:0;border-color:rgba(200,169,110,.15);animation-duration:20s}
+.or2{inset:20px;border-color:rgba(61,217,197,.1);animation-duration:15s;animation-direction:reverse}
+.or3{inset:50px;border-color:rgba(124,108,220,.12);animation-duration:25s}
+.orbit-dot{position:absolute;width:6px;height:6px;border-radius:50%;top:50%;left:-3px;transform:translateY(-50%)}
+.od1{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.od2{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+.od3{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.orbit-core{position:absolute;inset:80px;border-radius:50%;border:1px solid rgba(200,169,110,.08);display:flex;align-items:center;justify-content:center}
+.orbit-inner-text{font-family:var(--FM);font-size:9px;color:var(--tm);letter-spacing:.2em;text-transform:uppercase;text-align:center;line-height:1.8}
+.orbit-inner-text span{display:block;color:var(--gold);font-size:11px;font-weight:500;letter-spacing:.05em;font-family:var(--FD)}
+
+/* ── TICKER ── */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;background:var(--s1);position:relative;z-index:2}
+.ticker-inner{display:flex;width:max-content;animation:tick 35s linear infinite}
+.ticker-item{font-family:var(--FM);font-size:10px;color:var(--tm);letter-spacing:.14em;text-transform:uppercase;padding:0 48px;white-space:nowrap}
+.ticker-item b{color:var(--gold);font-weight:500;margin-right:14px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:120px 64px;position:relative;z-index:2}
+.s-label{font-family:var(--FM);font-size:10px;color:var(--gold);letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.s-label::before{content:'';display:block;width:20px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.s-title{font-size:clamp(34px,4vw,58px);font-weight:900;letter-spacing:-.04em;line-height:1.05;max-width:680px}
+.s-title .dim{font-weight:200;color:var(--ts)}
+.s-title .a{color:var(--gold)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ── ABOUT ── */
+#about{background:linear-gradient(180deg,var(--black) 0%,var(--s1) 100%)}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px;align-items:start}
+.about-body{font-size:18px;line-height:1.82;color:var(--ts);font-weight:300}
+.about-body strong{color:var(--tp);font-weight:600}
+.pillars{display:flex;flex-direction:column;gap:14px}
+.pillar{padding:22px 26px;border:1px solid var(--border);border-radius:4px;background:rgba(14,14,24,.6);cursor:default;transition:border-color .3s,transform .35s,box-shadow .35s;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.pillar::before{content:'';position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--gold),var(--teal));transform:scaleY(0);transform-origin:bottom;transition:transform .35s}
+.pillar::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,169,110,.04),transparent);opacity:0;transition:opacity .3s}
+.pillar:hover{border-color:rgba(200,169,110,.25);transform:translateX(8px);box-shadow:0 8px 40px rgba(0,0,0,.4)}
+.pillar:hover::before{transform:scaleY(1)}
+.pillar:hover::after{opacity:1}
+.p-title{font-size:13px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.p-body{font-family:var(--FM);font-size:11px;color:var(--ts);line-height:1.65}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--black);position:relative}
+#experience::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,169,110,.2),transparent)}
+.exp-list{margin-top:56px;display:flex;flex-direction:column;gap:3px}
+.ei{border:1px solid var(--border);border-radius:6px;background:rgba(8,8,16,.7);overflow:hidden;transition:border-color .3s;backdrop-filter:blur(4px)}
+.ei:hover{border-color:var(--bh)}
+.eh{display:flex;align-items:center;justify-content:space-between;padding:22px 30px;cursor:none;user-select:none;transition:background .2s;gap:16px}
+.eh:hover{background:rgba(200,169,110,.03)}
+.el{display:flex;align-items:center;gap:20px;flex:1}
+.badge{font-family:var(--FM);font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:2px;white-space:nowrap;flex-shrink:0}
+.bgs{background:rgba(200,169,110,.1);color:var(--gold);border:1px solid rgba(200,169,110,.2)}
+.bko{background:rgba(61,217,197,.07);color:var(--teal);border:1px solid rgba(61,217,197,.15)}
+.bul,.bhw,.bpw{background:rgba(255,255,255,.03);color:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.07)}
+.e-role{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.e-meta{font-family:var(--FM);font-size:10px;color:var(--tm);margin-top:3px}
+.er{display:flex;align-items:center;gap:12px}
+.etag{font-family:var(--FM);font-size:10px;color:var(--gold);background:var(--gd);padding:4px 12px;border-radius:20px;white-space:nowrap}
+.etog{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;font-size:16px;color:var(--tm);transition:transform .35s,border-color .3s,color .3s;flex-shrink:0}
+.ei.open .etog{transform:rotate(45deg);border-color:var(--gold);color:var(--gold)}
+.eb{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1)}
+.ei.open .eb{max-height:700px}
+.ec{padding:0 30px 30px}
+.e-nar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.nb{padding:18px;border:1px solid var(--border);border-radius:4px;background:rgba(20,20,31,.8);position:relative;overflow:hidden}
+.nb::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,169,110,.2),transparent)}
+.nl{font-family:var(--FM);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--tm);margin-bottom:8px}
+.nt{font-size:12px;line-height:1.65;color:var(--ts)}
+.ebuls{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ebuls li{font-size:12px;color:var(--ts);line-height:1.65;padding-left:18px;position:relative}
+.ebuls li::before{content:'>';position:absolute;left:0;color:var(--gold);font-family:var(--FM);font-size:11px}
+
+/* ── PROJECTS ── */
+#projects{background:linear-gradient(180deg,var(--s1) 0%,var(--black) 100%);position:relative}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.pc{border:1px solid var(--border);border-radius:8px;padding:30px;background:rgba(8,8,16,.8);display:flex;flex-direction:column;gap:16px;transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;cursor:default;backdrop-filter:blur(8px)}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.pc::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(200,169,110,.04),transparent 60%);opacity:0;transition:opacity .4s}
+.pc:hover{border-color:rgba(200,169,110,.2);transform:translateY(-6px) scale(1.01);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(200,169,110,.06)}
+.pc:hover::before,.pc:hover::after{opacity:1}
+.pc.feat{grid-column:span 2}
+.p-num{font-family:var(--FM);font-size:10px;color:var(--tm)}
+.p-title{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.p-desc{font-size:12px;color:var(--ts);line-height:1.72;flex:1}
+.p-mets{display:flex;gap:8px;flex-wrap:wrap}
+.mc{font-family:var(--FM);font-size:10px;color:var(--gold);background:var(--gd);padding:4px 11px;border-radius:20px;border:1px solid rgba(200,169,110,.12)}
+.p-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:var(--FM);font-size:10px;color:var(--tm);padding:3px 9px;border:1px solid var(--border);border-radius:20px}
+
+/* ── 3D FLOATING OBJECTS PER SECTION ── */
+.section-orb{position:absolute;pointer-events:none;opacity:.6}
+.so-right{right:-60px;top:50%;transform:translateY(-50%)}
+.so-left{left:-60px;top:50%;transform:translateY(-50%)}
+
+/* ── CAPABILITIES ── */
+#capabilities{background:var(--black);position:relative}
+#capabilities::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(61,217,197,.15),transparent)}
+.cap-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px}
+.cap-group{display:flex;flex-direction:column;gap:12px}
+.cap-item{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;border:1px solid var(--border);border-radius:6px;background:rgba(8,8,16,.6);transition:border-color .3s,background .3s,transform .3s;cursor:default;backdrop-filter:blur(4px)}
+.cap-item:hover{border-color:rgba(200,169,110,.18);background:rgba(14,14,24,.9);transform:translateX(4px)}
+.cap-ico{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--gd);border-radius:6px;font-size:16px;flex-shrink:0;border:1px solid rgba(200,169,110,.1)}
+.cap-t{font-size:13px;font-weight:700;margin-bottom:5px}
+.cap-d{font-family:var(--FM);font-size:11px;color:var(--ts);line-height:1.6}
+
+/* ── PROOF ── */
+#proof{background:linear-gradient(180deg,var(--black) 0%,var(--s1) 100%)}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:56px}
+.pcard{padding:40px 28px;background:rgba(8,8,16,.8);border:1px solid var(--border);text-align:center;transition:background .3s,border-color .3s;position:relative;overflow:hidden;cursor:default}
+.pcard::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.pcard:hover{background:rgba(14,14,24,.9);border-color:var(--bh)}
+.pcard:hover::before{transform:scaleX(1)}
+.pn{font-size:48px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.pn .a{color:var(--gold)}
+.pl{font-family:var(--FM);font-size:10px;color:var(--tm);letter-spacing:.08em;text-transform:uppercase;margin-top:10px;line-height:1.55}
+.psrc{font-family:var(--FM);font-size:10px;color:rgba(200,169,110,.5);margin-top:8px;letter-spacing:.06em}
+.certs{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap}
+.cert{flex:1;min-width:260px;padding:22px 26px;border:1px solid var(--border);border-radius:6px;background:rgba(8,8,16,.7);display:flex;align-items:center;gap:16px;transition:border-color .3s,transform .3s;cursor:default}
+.cert:hover{border-color:rgba(200,169,110,.3);transform:translateY(-2px)}
+.cert-ico{width:40px;height:40px;background:var(--gd);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid rgba(200,169,110,.1)}
+.cert-n{font-size:13px;font-weight:600;line-height:1.3}
+.cert-is{font-family:var(--FM);font-size:10px;color:var(--tm);margin-top:3px}
+.edu-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.edu-c{padding:22px;border:1px solid var(--border);border-radius:6px;background:rgba(8,8,16,.7);transition:border-color .3s,transform .3s;cursor:default}
+.edu-c:hover{border-color:var(--bh);transform:translateY(-2px)}
+.edu-s{font-size:14px;font-weight:700;margin-bottom:5px}
+.edu-d{font-size:12px;color:var(--ts);line-height:1.5;margin-bottom:8px}
+.edu-m{font-family:var(--FM);font-size:10px;color:var(--tm)}
+.edu-g{color:var(--gold)}
+
+/* ── CONTACT ── */
+#contact{background:var(--black);text-align:center;position:relative;overflow:hidden}
+#contact::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(200,169,110,.06) 0%,transparent 70%);pointer-events:none}
+.contact-in{max-width:660px;margin:0 auto;position:relative;z-index:1}
+.c-h{font-size:clamp(34px,4.5vw,62px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:20px 0 22px}
+.c-h .a{color:var(--gold);font-weight:200}
+.c-sub{font-size:15px;color:var(--ts);line-height:1.78;margin-bottom:44px;font-weight:300}
+.c-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cl{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border:1px solid var(--border);border-radius:2px;font-family:var(--FM);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ts);text-decoration:none;cursor:none;transition:all .25s;position:relative;overflow:hidden}
+.cl::before{content:'';position:absolute;inset:0;background:var(--ge);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.cl:hover{border-color:var(--gold);color:var(--gold)}
+.cl:hover::before{transform:scaleX(1)}
+.cl.prim{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:700}
+.cl.prim::before{background:linear-gradient(135deg,rgba(255,255,255,.2),transparent)}
+.cl.prim:hover{box-shadow:0 0 40px rgba(200,169,110,.45);transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{padding:26px 64px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;background:var(--black)}
+.fl,.fr{font-family:var(--FM);font-size:10px;color:var(--tm);letter-spacing:.06em}
+.fr span{color:var(--gold)}
+
+/* ── CHATBOT ── */
+#chat-bubble{position:fixed;bottom:32px;right:32px;z-index:600}
+.chat-btn{width:56px;height:56px;border-radius:50%;background:var(--gold);border:none;cursor:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(200,169,110,.4);transition:transform .25s,box-shadow .25s;position:relative}
+.chat-btn:hover{transform:scale(1.1);box-shadow:0 0 50px rgba(200,169,110,.6)}
+.chat-btn svg{width:22px;height:22px;color:var(--black);position:relative;z-index:1}
+.pr{position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(200,169,110,.35);animation:pr 2.5s ease-out infinite}
+.pr2{animation-delay:.8s;inset:-10px;border-color:rgba(200,169,110,.15)}
+@keyframes pr{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+#chat-window{position:fixed;bottom:100px;right:32px;width:360px;height:520px;background:rgba(8,8,16,.96);border:1px solid rgba(200,169,110,.2);border-radius:12px;z-index:599;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 40px rgba(200,169,110,.06);transform:scale(.9) translateY(20px);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#chat-window::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:12px 12px 0 0}
+#chat-window.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.cw-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cw-avatar{width:32px;height:32px;border-radius:50%;background:var(--gd);border:1px solid rgba(200,169,110,.25);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.cw-info{flex:1}
+.cw-title{font-size:13px;font-weight:700}
+.cw-sub{font-family:var(--FM);font-size:10px;color:var(--tm);margin-top:1px;display:flex;align-items:center;gap:5px}
+.cw-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 6px var(--teal);animation:blink 2s infinite}
+.cw-close{background:none;border:none;color:var(--tm);cursor:none;font-size:20px;line-height:1;transition:color .2s}
+.cw-close:hover{color:var(--tp)}
+.cw-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.cw-msgs::-webkit-scrollbar{width:2px}
+.cw-msgs::-webkit-scrollbar-thumb{background:var(--border)}
+.msg{max-width:86%;padding:10px 14px;border-radius:8px;font-size:12px;line-height:1.65}
+.msg.bot{background:rgba(20,20,31,.9);color:var(--tp);align-self:flex-start;border-radius:2px 8px 8px 8px;border:1px solid var(--border)}
+.msg.user{background:var(--gold);color:var(--black);align-self:flex-end;border-radius:8px 2px 8px 8px;font-weight:600}
+.msg.typing{background:rgba(20,20,31,.9);align-self:flex-start;border-radius:2px 8px 8px 8px;border:1px solid var(--border)}
+.typing-dots{display:flex;gap:4px;padding:2px 0}
+.typing-dots span{width:5px;height:5px;background:var(--ts);border-radius:50%;animation:td 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chat-qs{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:6px}
+.chat-q{font-family:var(--FM);font-size:10px;color:var(--gold);border:1px solid rgba(200,169,110,.18);background:var(--ge);padding:5px 11px;border-radius:20px;cursor:none;transition:background .2s,border-color .2s}
+.chat-q:hover{background:var(--gd);border-color:rgba(200,169,110,.35)}
+.cw-input{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;flex-shrink:0}
+.cw-input input{flex:1;background:rgba(20,20,31,.9);border:1px solid var(--border);border-radius:4px;color:var(--tp);font-family:var(--FM);font-size:12px;padding:8px 12px;outline:none;transition:border-color .2s;cursor:text}
+.cw-input input:focus{border-color:rgba(200,169,110,.35)}
+.cw-input input::placeholder{color:var(--tm)}
+.cw-send{background:var(--gold);border:none;border-radius:4px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:none;transition:opacity .2s,box-shadow .2s;flex-shrink:0}
+.cw-send:hover{opacity:.9;box-shadow:0 0 16px rgba(200,169,110,.4)}
+.cw-send svg{width:14px;height:14px;color:var(--black)}
+
+/* ── HOLOGRAPHIC CARD EFFECT ── */
+.holo{transition:transform .4s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d}
+
+/* ── LEADERSHIP ── */
+#leadership{background:linear-gradient(180deg,var(--s1) 0%,var(--black) 100%);position:relative}
+#leadership::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(124,108,220,.25),transparent)}
+.leadership-intro{font-size:18px;line-height:1.82;color:var(--ts);font-weight:300;max-width:700px;margin-top:24px}
+.leadership-intro strong{color:var(--tp);font-weight:600}
+.leadership-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.lcard{border:1px solid var(--border);border-radius:8px;padding:28px;background:rgba(8,8,16,.8);transition:all .35s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;cursor:default;backdrop-filter:blur(8px)}
+.lcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--teal));opacity:0;transition:opacity .3s}
+.lcard::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(124,108,220,.05),transparent 60%);opacity:0;transition:opacity .3s}
+.lcard:hover{border-color:rgba(124,108,220,.25);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.lcard:hover::before,.lcard:hover::after{opacity:1}
+.lcard-icon{font-size:24px;margin-bottom:14px}
+.lcard-title{font-size:14px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.lcard-body{font-family:var(--FM);font-size:11px;color:var(--ts);line-height:1.7}
+.lcard-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--FM);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);background:var(--vd);border:1px solid rgba(124,108,220,.18);padding:3px 10px;border-radius:20px;margin-top:12px}
+.firm-align{margin-top:48px;padding:28px 32px;border:1px solid rgba(124,108,220,.15);border-radius:8px;background:rgba(8,8,16,.7);position:relative;overflow:hidden}
+.firm-align::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0% 50%,rgba(124,108,220,.05),transparent 60%)}
+.firm-align-title{font-family:var(--FM);font-size:10px;color:var(--violet);letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.firm-align-title::before{content:'';display:block;width:16px;height:1px;background:var(--violet)}
+.firm-align-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fa-item{}
+.fa-firm{font-family:var(--FM);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.fa-text{font-size:13px;color:var(--ts);line-height:1.65;font-weight:300}
+.fa-text strong{color:var(--tp);font-weight:600}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav,nav.stuck{padding:16px 32px}
+  section,#hero{padding:80px 32px}
+  .leadership-grid{grid-template-columns:1fr}
+  .firm-align-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}.pc.feat{grid-column:span 1}
+  .proof-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:32px}
+  .e-nar{grid-template-columns:1fr}
+  .edu-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:20px 32px}
+  .orbit-container{display:none}
+  #hero-scene{display:none}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hero-stats{flex-wrap:wrap;gap:24px}
+  #chat-window{width:calc(100vw - 32px);right:16px;bottom:90px}
+  #chat-bubble{right:16px;bottom:24px}
+  body{cursor:auto}
+  #cur,#cur-r{display:none}
+  .er .etag{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+<canvas id="bg-canvas"></canvas>
+<div id="scanlines"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">VK.ai</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#capabilities">Skills</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:varunkabra446@gmail.com" class="nav-cta">Let's Connect</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pill">Available for opportunities</div>
+  <h1 class="hero-h1">
+    I build AI systems<br/>
+    <span class="dim">that</span> <span class="accent">actually work</span><br/>
+    <span class="dim">at scale.</span>
+  </h1>
+  <p class="hero-sub">Gen AI Engineer at Goldman Sachs. Designing production-grade LLM infrastructure, RAG pipelines, and scalable data systems for high-stakes financial environments.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-p">View Work <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a href="#contact" class="btn-s">Let's Connect <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-n">~4<span class="a"></span></div><div class="stat-l">Years Building</div></div>
+    <div><div class="stat-n">32<span class="a">%</span></div><div class="stat-l">LLM Accuracy Gain</div></div>
+    <div><div class="stat-n">4<span class="a">M+</span></div><div class="stat-l">Records Processed</div></div>
+    <div><div class="stat-n">3.9<span class="a">/4</span></div><div class="stat-l">MS GPA - NEU</div></div>
+  </div>
+
+  <!-- ORBITAL RING SYSTEM -->
+  <div class="orbit-container" id="orbit-wrap">
+    <div class="orbit-ring or1"><div class="orbit-dot od1"></div></div>
+    <div class="orbit-ring or2"><div class="orbit-dot od2"></div></div>
+    <div class="orbit-ring or3"><div class="orbit-dot od3"></div></div>
+    <div class="orbit-core"></div>
+    <!-- mini 3D canvas inside orbit -->
+    <canvas id="torus-canvas" width="360" height="360" style="position:absolute;inset:0;pointer-events:none"></canvas>
+  </div>
+
+  <!-- FULL RIGHT SIDE 3D CANVAS -->
+  <div id="hero-scene">
+    <canvas id="main-canvas"></canvas>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item"><b>Goldman Sachs</b>Data Strategy - Agentic AI - Portfolio Divestiture - Governance</span>
+    <span class="ticker-item"><b>Databricks Certified</b>Data Engineer Professional + Associate</span>
+    <span class="ticker-item"><b>Northeastern University</b>M.S. Data Science - GPA 3.9/4.0 - Boston USA</span>
+    <span class="ticker-item"><b>Tech Stack</b>Python - PyTorch - LangChain - FAISS - Docker - Azure - AWS</span>
+    <span class="ticker-item"><b>Open To</b>Senior Data Scientist / AI Roles - Fintech - Enterprise AI</span>
+    <span class="ticker-item"><b>Goldman Sachs</b>Data Strategy - Agentic AI - Portfolio Divestiture - Governance</span>
+    <span class="ticker-item"><b>Databricks Certified</b>Data Engineer Professional + Associate</span>
+    <span class="ticker-item"><b>Northeastern University</b>M.S. Data Science - GPA 3.9/4.0 - Boston USA</span>
+    <span class="ticker-item"><b>Tech Stack</b>Python - PyTorch - LangChain - FAISS - Docker - Azure - AWS</span>
+    <span class="ticker-item"><b>Open To</b>Senior Data Scientist / AI Roles - Fintech - Enterprise AI</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="s-label rv">How I Think</div>
+  <h2 class="s-title rv d1">Systems first.<br/><span class="dim">Business</span> <span class="a">clarity.</span></h2>
+  <div class="about-wrap">
+    <div class="about-body rv d2">
+      <p>I don't just build models - I build <strong>systems</strong> that stay reliable when data is messy, requirements shift, and the stakes are high. At Goldman Sachs, a hallucination in production isn't a UX issue. It's a <strong>compliance risk.</strong></p>
+      <br/>
+      <p>My background spans <strong>financial services, enterprise ML, and supply chain</strong> - which means I've learned to translate between what stakeholders need to hear and what engineering teams need to build. I treat that gap as the most valuable part of my job.</p>
+      <br/>
+      <p>I operate with <strong>full ownership</strong>. From defining evaluation metrics with compliance teams, to deploying containerized APIs, to presenting insights to senior leadership - I close the loop.</p>
+    </div>
+    <div class="pillars rv d3">
+      <div class="pillar"><div class="p-title">⚡ Start with the failure mode</div><div class="p-body">Before building, I ask: what breaks first, who gets hurt, and how do we detect it? For LLMs in finance, hallucination monitoring comes before feature shipping.</div></div>
+      <div class="pillar"><div class="p-title">📐 Measure before you optimize</div><div class="p-body">Precision@k, semantic similarity, human-in-loop validation - I define evaluation frameworks first. Metrics drive decisions, not intuition.</div></div>
+      <div class="pillar"><div class="p-title">🔄 Iterate in small loops</div><div class="p-body">Chunking A/B tests, prompt template experiments, embedding comparisons - I run structured experiments and own the outcome end-to-end.</div></div>
+      <div class="pillar"><div class="p-title">🎯 Translate ambiguity into constraints</div><div class="p-body">I convert regulatory language into measurable ML metrics, working directly with compliance and risk stakeholders. Ambiguity is a design challenge.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="s-label rv">Experience</div>
+  <h2 class="s-title rv d1">Where I've <span class="a">built</span> things.</h2>
+  <div class="exp-list rv d2">
+    <div class="ei open">
+      <div class="eh" onclick="toggleExp(this)">
+        <div class="el"><span class="badge bgs">Goldman Sachs</span><div><div class="e-role">LLM & Gen AI Engineer</div><div class="e-meta">Mar 2025 - Present · Hyderabad, India</div></div></div>
+        <div class="er"><span class="etag">+32% answer relevance</span><div class="etog">+</div></div>
+      </div>
+      <div class="eb"><div class="ec">
+        <div class="e-nar">
+          <div class="nb"><div class="nl">The Problem</div><div class="nt">Compliance analysts needed reliable LLM-assisted document reasoning - hallucinations in policy-sensitive contexts are unacceptable. Keyword-based retrieval was imprecise. Developers were also losing hours weekly to manual standup coordination and update tracking.</div></div>
+          <div class="nb"><div class="nl">What I Built</div><div class="nt">Production RAG system with custom chunking, prompt optimization, and rigorous evaluation using precision@k, semantic similarity, and human annotation loops. Plus an end-to-end Agentic AI agent that automated project management entirely.</div></div>
+          <div class="nb"><div class="nl">The Impact</div><div class="nt">32% improvement in LLM answer relevance on regulatory queries. Developers freed from manual coordination - able to focus entirely on building solutions. Reduced hallucinated outputs across policy-sensitive use cases.</div></div>
+        </div>
+        <ul class="ebuls">
+          <li>Designed and evaluated a production-grade RAG system for financial compliance analysis, improving answer relevance and factual consistency by 32% based on a curated evaluation set of regulatory queries and human annotated ground truth.</li>
+          <li>Built LLM evaluation framework using precision@k, semantic similarity, and human-in-the-loop validation to benchmark retrieval quality and hallucination rates across multiple prompting and chunking strategies.</li>
+          <li>Built an Agentic AI workflow automation system that generated real-time standup transcripts, prepared next-day agendas, and produced minutes of meeting summarizing action items, key agreements, and decisions - eliminating end-to-end manual project coordination and letting developers focus on building solutions.</li>
+          <li>Developed PySpark based data pipelines processing multi-terabyte financial datasets across S3 and Snowflake, enabling structured + unstructured data fusion for downstream LLM applications.</li>
+          <li>Designed and deployed scalable APIs for AI services using FastAPI and Docker, ensuring reproducibility, versioning, and consistent performance across dev/staging/prod environments.</li>
+          <li>Collaborated with compliance and risk stakeholders to translate regulatory requirements into measurable ML evaluation metrics and system constraints.</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="ei">
+      <div class="eh" onclick="toggleExp(this)">
+        <div class="el"><span class="badge bko">Korcomptenz</span><div><div class="e-role">Generative AI & Analytics Engineer</div><div class="e-meta">Apr 2024 - Mar 2025 · 1 year</div></div></div>
+        <div class="er"><span class="etag">$1M+ client revenue</span><div class="etog">+</div></div>
+      </div>
+      <div class="eb"><div class="ec">
+        <div class="e-nar">
+          <div class="nb"><div class="nl">The Problem</div><div class="nt">Enterprise prospects needed technical credibility before committing. Marketing analysts were bottlenecked by slow query turnaround. Business requirements needed translation into structured engineering delivery.</div></div>
+          <div class="nb"><div class="nl">What I Did</div><div class="nt">Led RFP strategy and C-level presentations demonstrating solution architecture. Built semantic search and LLM analytics assistant using FAISS. Owned full project lifecycle translating business requirements into sprint-wise Agile delivery plans.</div></div>
+          <div class="nb"><div class="nl">The Impact</div><div class="nt">$1M+ in new client revenue from Fidelity and SBI California. Query turnaround cut from 2 days to under 4 hours. A short engagement converted into a long-term Phase 2 transformation partnership.</div></div>
+        </div>
+        <ul class="ebuls">
+          <li>Drove $1M+ in new client revenue by leading end-to-end RFP strategy - structuring proposals, presenting technical solution architecture to C-level stakeholders, and converting enterprise prospects at Fidelity and SBI California into long-term clients.</li>
+          <li>Acted as primary liaison between business and engineering - translated ambiguous client requirements into detailed technical specifications, prepared sprint-wise project plans, and delivered solutions in an Agile framework with full delivery governance.</li>
+          <li>Developed semantic search and LLM based analytics assistant for marketing datasets, reducing analyst query turnaround from 2 days to under 4 hours, validated across real user queries.</li>
+          <li>Designed embedding based retrieval pipelines using FAISS, improving retrieval relevance compared to keyword-based baselines measured via cosine similarity ranking and user feedback.</li>
+          <li>Identified account expansion opportunity and proposed a Phase 2 Microsoft Fabric transformation roadmap, converting an initial short engagement into a long-term strategic partnership.</li>
+          <li>Conducted iterative experimentation on chunking strategies, embedding models, and prompt templates to optimize answer quality and reduce irrelevant retrievals.</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="ei">
+      <div class="eh" onclick="toggleExp(this)">
+        <div class="el"><span class="badge bul">Unilever</span><div><div class="e-role">Machine Learning Engineer</div><div class="e-meta">Jun 2021 - Jul 2022 · 1 yr 1 mo</div></div></div>
+        <div class="er"><span class="etag">-35% manual review</span><div class="etog">+</div></div>
+      </div>
+      <div class="eb"><div class="ec">
+        <ul class="ebuls">
+          <li>Hybrid forecasting models (attention-LSTM + TFT + XGBoost ensembles) improving demand forecast stability by 21% during supply volatility periods.</li>
+          <li>Fine-tuned HuggingFace BERT models to classify supply chain risk reports across multi-region operations, reducing manual review by 35%.</li>
+          <li>Partnered with ops managers to define performance metrics tied to logistics efficiency and product availability.</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="ei">
+      <div class="eh" onclick="toggleExp(this)">
+        <div class="el"><span class="badge bhw">Honeywell</span><div><div class="e-role">Data Engineer Intern</div><div class="e-meta">Feb 2021 - Jun 2021 · 5 mo</div></div></div>
+        <div class="er"><span class="etag">100K+ employees</span><div class="etog">+</div></div>
+      </div>
+      <div class="eb"><div class="ec">
+        <ul class="ebuls">
+          <li>Contributed to return-to-workplace portal (PowerApps + SharePoint) ensuring COVID compliance continuity for 100,000+ employees globally.</li>
+          <li>Standardized data inputs and analytical outputs for operations teams tracking safety and attendance metrics.</li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="ei">
+      <div class="eh" onclick="toggleExp(this)">
+        <div class="el"><span class="badge bpw">PricewaterhouseCoopers</span><div><div class="e-role">Accounting & Finance Analyst Intern</div><div class="e-meta">Jun 2020 - Aug 2020 · 3 mo</div></div></div>
+        <div class="er"><span class="etag">+15% reporting accuracy</span><div class="etog">+</div></div>
+      </div>
+      <div class="eb"><div class="ec">
+        <ul class="ebuls">
+          <li>Statutory and management reporting analysis on SAP-based ERP systems, ensuring financial data integrity across multi-entity reporting structures.</li>
+          <li>Validated GDPR data-handling controls by reviewing access logs, role-based permissions, and data retention policies.</li>
+          <li>Identified reconciliation discrepancies in large financial datasets, improving internal reporting accuracy by 15%.</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="s-label rv">Selected Projects</div>
+  <h2 class="s-title rv d1">Built to <span class="a">solve</span> real problems.</h2>
+  <div class="proj-grid">
+    <div class="pc feat rv d2 holo">
+      <div class="p-num">01 - Featured</div>
+      <div class="p-title">MarketInsight: Multi-Modal Financial Forecasting & RL Trading Engine</div>
+      <div class="p-desc">Architected a multi-modal system integrating historical prices, macroeconomic indicators, and FinBERT news embeddings. Hybrid ensemble (TFT + LSTM + SARIMAX + XGBoost) with Monte Carlo simulation for confidence intervals. PPO reinforcement learning agent learns buy/sell/hold under transaction cost constraints. RAG via FAISS contextualizes predictions with historical analogs.</div>
+      <div class="p-mets"><span class="mc">&gt;90% directional accuracy</span><span class="mc">7,500+ observations</span><span class="mc">Improved Sharpe ratio</span></div>
+      <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">FinBERT</span><span class="tag">FAISS</span><span class="tag">PPO / RL</span><span class="tag">TFT</span><span class="tag">Monte Carlo</span></div>
+    </div>
+    <div class="pc rv d3 holo">
+      <div class="p-num">02</div>
+      <div class="p-title">AI Clinical Decision Support - Predictive Diagnosis Engine</div>
+      <div class="p-desc">Trained on 4M de-identified patient records, 500+ symptoms, 800+ disease classes. Multi-model ensemble with soft voting, RAG for patient-friendly explanations, and SHAP explainability built in from day one.</div>
+      <div class="p-mets"><span class="mc">93% top-3 accuracy</span><span class="mc">4M records</span></div>
+      <div class="p-tags"><span class="tag">XGBoost</span><span class="tag">DNN</span><span class="tag">RAG</span><span class="tag">spaCy</span><span class="tag">SHAP</span></div>
+    </div>
+    <div class="pc rv d2 holo">
+      <div class="p-num">03</div>
+      <div class="p-title">EmoTune: Sentiment-Driven Music Recommendation Engine</div>
+      <div class="p-desc">End-to-end NLP pipeline over 500K+ Spotify tracks. Ensemble sentiment classifier with cosine similarity recommendations. LLM layer generates personalized playlist narratives for interpretability.</div>
+      <div class="p-mets"><span class="mc">90% classification accuracy</span><span class="mc">500K+ tracks</span></div>
+      <div class="p-tags"><span class="tag">NLP</span><span class="tag">LSTM</span><span class="tag">TF-IDF</span><span class="tag">LLM</span><span class="tag">Embeddings</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="s-label rv">Capabilities</div>
+  <h2 class="s-title rv d1">What I bring <span class="dim">to the</span> <span class="a">table.</span></h2>
+  <div class="cap-wrap">
+    <div class="cap-group rv d2">
+      <div class="cap-item"><div class="cap-ico">🧠</div><div><div class="cap-t">Production LLM Systems & RAG</div><div class="cap-d">LangChain - LlamaIndex - LangGraph - FAISS - Chroma - OpenAI / Llama / Mistral - Prompt Engineering - Hallucination Mitigation - Evaluation Frameworks</div></div></div>
+      <div class="cap-item"><div class="cap-ico">⚙️</div><div><div class="cap-t">Scalable Data Engineering</div><div class="cap-d">PySpark - Databricks - Snowflake - ETL Pipeline Design - Batch Processing - Spark SQL - Multi-TB Transformation - S3 / Azure / GCP</div></div></div>
+      <div class="cap-item"><div class="cap-ico">🤖</div><div><div class="cap-t">Machine Learning & Deep Learning</div><div class="cap-d">PyTorch - TensorFlow - Scikit-learn - HuggingFace - Transformers - BERT - XGBoost - TFT - Reinforcement Learning - Time Series</div></div></div>
+    </div>
+    <div class="cap-group rv d3">
+      <div class="cap-item"><div class="cap-ico">🔬</div><div><div class="cap-t">Agentic AI & Multi-Agent Systems</div><div class="cap-d">ReAct-style Reasoning - CrewAI - AutoGen - Multi-agent Orchestration - Contextual Knowledge Retrieval - Semantic Search Pipelines</div></div></div>
+      <div class="cap-item"><div class="cap-ico">🚀</div><div><div class="cap-t">MLOps & Deployment</div><div class="cap-d">FastAPI - Docker - Git - Azure - AWS - Reproducibility - Versioning - Dev/Staging/Prod Parity - Containerized Inference Services</div></div></div>
+      <div class="cap-item"><div class="cap-ico">📊</div><div><div class="cap-t">Analytics & Visualization</div><div class="cap-d">Tableau - Power BI - Python (Pandas/NumPy) - SQL - R - Exploratory Analysis - Executive-level Reporting - Business Storytelling</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="s-label rv">Proof of Work</div>
+  <h2 class="s-title rv d1">Numbers <span class="dim">don't</span> <span class="a">lie.</span></h2>
+  <div class="proof-grid rv d2">
+    <div class="pcard"><div class="pn" data-val="32" data-suf="%">32<span class="a">%</span></div><div class="pl">Improvement in LLM answer relevance & factual consistency</div><div class="psrc">Goldman Sachs - RAG System</div></div>
+    <div class="pcard"><div class="pn" data-val="1" data-suf="M+">1<span class="a">M+</span></div><div class="pl">New client revenue generated via RFP strategy and C-level pitches</div><div class="psrc">Korcomptenz - Business Consulting</div></div>
+    <div class="pcard"><div class="pn" data-val="93" data-suf="%">93<span class="a">%</span></div><div class="pl">Top-3 diagnostic accuracy on 4M patient records, 800+ diseases</div><div class="psrc">CDSS Project</div></div>
+    <div class="pcard"><div class="pn" data-val="21" data-suf="%">21<span class="a">%</span></div><div class="pl">Demand forecast stability improvement during supply volatility</div><div class="psrc">Unilever - ML Engineering</div></div>
+  </div>
+  <div class="rv d3" style="margin-top:56px">
+    <div class="s-label">Certifications</div>
+    <div class="certs">
+      <a href="https://credentials.databricks.com/538ccb57-0e45-4f3f-a1d7-c70d3caa4cb2" target="_blank" class="cert" style="text-decoration:none;color:inherit"><div class="cert-ico">🏅</div><div><div class="cert-n">Databricks Certified Data Engineer Associate</div><div class="cert-is">Databricks - Verified - View Credential ↗</div></div></a>
+      <a href="https://credentials.databricks.com/05693d67-a7c4-486d-b70f-9d81883fabc1" target="_blank" class="cert" style="text-decoration:none;color:inherit"><div class="cert-ico">🏆</div><div><div class="cert-n">Databricks Certified Data Engineer Professional</div><div class="cert-is">Databricks - Verified - View Credential ↗</div></div></a>
+    </div>
+  </div>
+  <div class="rv d4" style="margin-top:40px">
+    <div class="s-label">Education</div>
+    <div class="edu-row">
+      <div class="edu-c"><div class="edu-s">Northeastern University</div><div class="edu-d">M.S. in Data Science - Boston, USA</div><div class="edu-m">2022-2024 - <span class="edu-g">GPA 3.9/4.0</span></div></div>
+      <div class="edu-c"><div class="edu-s">UT Austin (Online)</div><div class="edu-d">PG Program - Data Science & Business Analytics</div><div class="edu-m">2021-2022</div></div>
+      <div class="edu-c"><div class="edu-s">Manipal Institute of Technology</div><div class="edu-d">B.Tech - Information Technology + Minor in Business Management</div><div class="edu-m">2017-2021</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="s-label rv">Leadership</div>
+  <h2 class="s-title rv d1">How I lead <span class="dim">and</span> <span class="a">build teams.</span></h2>
+  <p class="leadership-intro rv d2">
+    I've led from the front at every level - advising 100+ graduate students at Northeastern, steering C-level conversations at Korcomptenz, and aligning engineering, compliance, and risk teams at Goldman Sachs. Leadership, for me, is about <strong>reducing ambiguity for others</strong> so they can execute with clarity.
+  </p>
+
+  <div class="leadership-grid">
+    <div class="lcard rv d2">
+      <div class="lcard-icon">🤝</div>
+      <div class="lcard-title">Cross-Functional Collaboration</div>
+      <div class="lcard-body">At Goldman Sachs, I bridged compliance, risk, and engineering teams daily - translating regulatory constraints into ML evaluation metrics and system architecture decisions. At Korcomptenz, I owned the full arc from C-level pitch to engineering delivery, ensuring both sides of the table stayed aligned.</div>
+      <div class="lcard-tag">Goldman Sachs - Korcomptenz</div>
+    </div>
+    <div class="lcard rv d3">
+      <div class="lcard-icon">📣</div>
+      <div class="lcard-title">Executive Stakeholder Management</div>
+      <div class="lcard-body">Led C-suite presentations that converted enterprise prospects into long-term clients at Fidelity and SBI California, generating $1M+ in new revenue. Partnered with MD-level leaders at Goldman Sachs to define enterprise data governance frameworks - influencing decisions that shaped multi-million-dollar portfolio outcomes.</div>
+      <div class="lcard-tag">C-Level - MD-Level</div>
+    </div>
+    <div class="lcard rv d4">
+      <div class="lcard-icon">🧭</div>
+      <div class="lcard-title">Ownership from Ambiguity to Delivery</div>
+      <div class="lcard-body">I don't wait for clarity - I create it. At Goldman Sachs, I structured 5,000+ datasets and 25,000+ documents under strict regulatory timelines. At Korcomptenz, I converted a short engagement into a Phase 2 transformation roadmap (Microsoft Fabric), unlocking incremental revenue and long-term client retention.</div>
+      <div class="lcard-tag">Problem Structuring</div>
+    </div>
+    <div class="lcard rv d2">
+      <div class="lcard-icon">🎓</div>
+      <div class="lcard-title">Mentorship and Talent Development</div>
+      <div class="lcard-body">As Career Peer Advisor and Teaching Assistant at Northeastern, I guided 100+ graduate students through 1:1 career strategy sessions, led workshops and mock interviews, and delivered lab sessions for Machine Learning and Algorithms - improving placement outcomes across cohorts.</div>
+      <div class="lcard-tag">Northeastern University - 100+ Students</div>
+    </div>
+    <div class="lcard rv d3">
+      <div class="lcard-icon">⚡</div>
+      <div class="lcard-title">Driving Measurable Impact at Scale</div>
+      <div class="lcard-body">Every leadership initiative I've run is anchored to a measurable outcome - 40% reduction in data access time at Goldman Sachs, $1M+ revenue at Korcomptenz, 7TB+ cloud migration at Unilever, 100,000+ employees supported at Honeywell. I lead with metrics, not just intent.</div>
+      <div class="lcard-tag">Impact-Driven</div>
+    </div>
+    <div class="lcard rv d4">
+      <div class="lcard-icon">🔄</div>
+      <div class="lcard-title">Agile Delivery and Governance</div>
+      <div class="lcard-body">Experienced in Agile, sprint planning, backlog grooming, and delivery governance across multi-disciplinary teams. I keep execution tight by structuring ambiguous problems into clear workstreams, assigning ownership, and holding teams to delivery timelines without losing sight of the strategic goal.</div>
+      <div class="lcard-tag">Agile - Sprint - Governance</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-in">
+    <div class="s-label rv" style="justify-content:center">Get In Touch</div>
+    <h2 class="c-h rv d1">Ready to build<br/>something <span class="a">significant?</span></h2>
+    <p class="c-sub rv d2">Open to senior AI/data engineering roles, research collaborations, and high-impact problems at the intersection of AI and financial systems. If you're building something that matters - let's talk.</p>
+    <div class="c-links rv d3">
+      <a href="mailto:varunkabra446@gmail.com" class="cl prim"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email Me</a>
+      <a href="https://www.linkedin.com/in/varun-kabra-data-scientist/" target="_blank" class="cl"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      <a href="https://github.com/vk1309" target="_blank" class="cl"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">© 2025 Varun Kabra - Built with intention.</div>
+  <div class="fr">Hyderabad, IN - <span>Open to opportunities</span></div>
+</footer>
+
+<!-- CHATBOT -->
+<div id="chat-bubble">
+  <button class="chat-btn" onclick="toggleChat()" aria-label="Chat with Varun's AI assistant">
+    <div class="pr"></div>
+    <div class="pr pr2"></div>
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+<div id="chat-window">
+  <div class="cw-head">
+    <div class="cw-avatar">🤖</div>
+    <div class="cw-info">
+      <div class="cw-title">Ask about Varun</div>
+      <div class="cw-sub"><div class="cw-dot"></div>AI-powered - Answers instantly</div>
+    </div>
+    <button class="cw-close" onclick="toggleChat()">×</button>
+  </div>
+  <div class="cw-msgs" id="chat-msgs">
+    <div class="msg bot">Hi! I'm Varun's AI assistant. Ask me anything about his experience at Goldman Sachs, projects, or skills. 👋</div>
+  </div>
+  <div class="chat-qs" id="chat-qs">
+    <button class="chat-q" onclick="askQ(this)">Goldman Sachs role?</button>
+    <button class="chat-q" onclick="askQ(this)">Top projects?</button>
+    <button class="chat-q" onclick="askQ(this)">Tech stack?</button>
+    <button class="chat-q" onclick="askQ(this)">Open to roles?</button>
+    <button class="chat-q" onclick="askQ(this)">US experience?</button>
+  </div>
+  <div class="cw-input">
+    <input id="chat-in" type="text" placeholder="Ask anything about Varun..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <button class="cw-send" onclick="sendMsg()">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ══════════ CURSOR ══════════
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function ac(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur.style.left=mx+'px';cur.style.top=my+'px';curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(ac)})();
+
+// ══════════ NAV ══════════
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('stuck',scrollY>60));
+
+// ══════════ REVEAL ══════════
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08,rootMargin:'0px 0px -40px 0px'})
+  .observe.bind(new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08,rootMargin:'0px 0px -40px 0px'}));
+const revObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>revObs.observe(el));
+
+// ══════════ ACCORDION ══════════
+function toggleExp(h){const i=h.parentElement,o=i.classList.contains('open');document.querySelectorAll('.ei').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')}
+
+// ══════════ MOUSE PARALLAX ══════════
+let pmx=0,pmy=0;
+document.addEventListener('mousemove',e=>{pmx=(e.clientX/innerWidth-.5)*2;pmy=(e.clientY/innerHeight-.5)*2});
+const orbit=document.getElementById('orbit-wrap');
+if(orbit){
+  (function ap(){
+    orbit.style.transform=`translateY(-50%) rotateY(${pmx*8}deg) rotateX(${-pmy*5}deg)`;
+    requestAnimationFrame(ap);
+  })();
+}
+
+// ══════════ HOLOGRAPHIC CARD 3D TILT ══════════
+document.querySelectorAll('.holo').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*2;
+    const y=((e.clientY-r.top)/r.height-.5)*2;
+    card.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*6}deg) translateZ(8px)`;
+    card.style.boxShadow=`${-x*20}px ${y*10}px 60px rgba(0,0,0,.5), 0 0 40px rgba(200,169,110,${Math.abs(x)*.08+Math.abs(y)*.08})`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+    card.style.boxShadow='';
+  });
+});
+
+// ══════════ GLOBAL NEURAL CANVAS BG ══════════
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,nodes=[];
+  const N=80,DIST=160;
+  function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<N;i++)nodes.push({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,
+    r:Math.random()*1.5+.4,p:Math.random()*Math.PI*2,
+    col:Math.random()>.7?'teal':Math.random()>.5?'violet':'gold'
+  });
+  const COLS={gold:'200,169,110',teal:'61,217,197',violet:'124,108,220'};
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    const t=Date.now()/1000;
+    // Draw connections first
+    for(let i=0;i<N;i++){
+      for(let j=i+1;j<N;j++){
+        const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<DIST){
+          const op=(1-d/DIST)*.14;
+          const col=nodes[i].col==='teal'||nodes[j].col==='teal'?COLS.teal:nodes[i].col==='violet'||nodes[j].col==='violet'?COLS.violet:COLS.gold;
+          ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);
+          ctx.strokeStyle=`rgba(${col},${op})`;ctx.lineWidth=.5;ctx.stroke();
+        }
+      }
+    }
+    // Draw nodes
+    nodes.forEach(n=>{
+      n.x+=n.vx;n.y+=n.vy;
+      if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
+      const g=.2+.15*Math.sin(t*1.1+n.p);
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${COLS[n.col]},${g})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// ══════════ ROTATING 3D TORUS (hero) ══════════
+(function(){
+  const c=document.getElementById('torus-canvas');
+  if(!c)return;
+  const ctx=c.getContext('2d'),S=360,cx=S/2,cy=S/2;
+  let ax=0,ay=0,az=0;
+  const R=0.9,r=0.35,sR=36,sr=20;
+  const pts=[];
+  for(let i=0;i<sR;i++){const u=i/sR*Math.PI*2;for(let j=0;j<sr;j++){const v=j/sr*Math.PI*2;pts.push([(R+r*Math.cos(v))*Math.cos(u),(R+r*Math.cos(v))*Math.sin(u),r*Math.sin(v)])}}
+  function rotX([x,y,z],a){return[x,y*Math.cos(a)-z*Math.sin(a),y*Math.sin(a)+z*Math.cos(a)]}
+  function rotY([x,y,z],a){return[x*Math.cos(a)+z*Math.sin(a),y,-x*Math.sin(a)+z*Math.cos(a)]}
+  function rotZ([x,y,z],a){return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a),z]}
+  function proj([x,y,z]){const s=240/(4.5+z);return[cx+x*s,cy-y*s,z]}
+  (function draw(){
+    ctx.clearRect(0,0,S,S);
+    ax+=.005;ay+=.008;az+=.003;
+    const tp=pts.map(p=>rotZ(rotY(rotX(p,ax),ay),az));
+    const pr=tp.map(p=>proj(p));
+    for(let i=0;i<sR;i++){for(let j=0;j<sr;j++){
+      const idx=i*sr+j,nj=(j+1)%sr,ni=(i+1)%sR;
+      const z=tp[idx][2],a=Math.max(0,Math.min(.8,(z+1.3)/2.6));
+      if(a<.08)continue;
+      const p0=pr[idx],p1=pr[i*sr+nj],p2=pr[ni*sr+j];
+      ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);
+      ctx.strokeStyle=`rgba(200,169,110,${a*.55})`;ctx.lineWidth=.7;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p2[0],p2[1]);
+      ctx.strokeStyle=`rgba(61,217,197,${a*.28})`;ctx.lineWidth=.5;ctx.stroke();
+    }}
+    pr.forEach((p,i)=>{const z=tp[i][2],a=Math.max(0,(z+1.3)/2.6);if(a>.4){ctx.beginPath();ctx.arc(p[0],p[1],.8,0,Math.PI*2);ctx.fillStyle=`rgba(200,169,110,${a*.6})`;ctx.fill()}});
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// ══════════ HERO SIDE 3D CANVAS - Multiple rotating objects ══════════
+(function(){
+  const c=document.getElementById('main-canvas');
+  if(!c)return;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  const ctx=c.getContext('2d');
+
+  // Rotation helpers
+  function rX([x,y,z],a){return[x,y*Math.cos(a)-z*Math.sin(a),y*Math.sin(a)+z*Math.cos(a)]}
+  function rY([x,y,z],a){return[x*Math.cos(a)+z*Math.sin(a),y,-x*Math.sin(a)+z*Math.cos(a)]}
+  function rZ([x,y,z],a){return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a),z]}
+  function proj([x,y,z],cx,cy,fov=280,d=5){const s=fov/(d+z);return[cx+x*s,cy-y*s,z]}
+
+  // Build icosahedron vertices
+  function icosahedron(){
+    const t=(1+Math.sqrt(5))/2,v=[];
+    [[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].forEach(p=>{const l=Math.sqrt(p[0]**2+p[1]**2+p[2]**2);v.push(p.map(x=>x/l))});
+    const edges=[];
+    for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){
+      const d=Math.sqrt((v[i][0]-v[j][0])**2+(v[i][1]-v[j][1])**2+(v[i][2]-v[j][2])**2);
+      if(d<1.1)edges.push([i,j]);
+    }
+    return{v,edges};
+  }
+
+  const ico=icosahedron();
+
+  // Cube wireframe
+  const cubeV=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(p=>p.map(x=>x*.7));
+  const cubeE=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+
+  // Octahedron
+  const octV=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  const octE=[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5]];
+
+  let t=0;
+  (function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    t+=.008;
+
+    // --- OBJECT 1: Large rotating icosahedron (top right) ---
+    const ox1=W*.72,oy1=H*.28,sc1=90;
+    const iv=ico.v.map(p=>{
+      let q=[p[0]*sc1,p[1]*sc1,p[2]*sc1];
+      q=rX(q,t*.7+pmx*.3);q=rY(q,t+pmy*.2);q=rZ(q,t*.3);
+      return proj(q,ox1,oy1,320,5);
+    });
+    ico.edges.forEach(([a,b])=>{
+      const z=(iv[a][2]+iv[b][2])/2;
+      const al=Math.max(0,Math.min(.6,(z/sc1+1)/2));
+      ctx.beginPath();ctx.moveTo(iv[a][0],iv[a][1]);ctx.lineTo(iv[b][0],iv[b][1]);
+      ctx.strokeStyle=`rgba(200,169,110,${al*.7})`;ctx.lineWidth=.8;ctx.stroke();
+    });
+    iv.forEach((p,i)=>{
+      const al=Math.max(0,(p[2]/sc1+1)/2);
+      if(al>.4){ctx.beginPath();ctx.arc(p[0],p[1],1.2,0,Math.PI*2);ctx.fillStyle=`rgba(200,169,110,${al*.8})`;ctx.fill()}
+    });
+
+    // --- OBJECT 2: Cube (middle right) ---
+    const ox2=W*.65,oy2=H*.55,sc2=55;
+    const cv=cubeV.map(p=>{
+      let q=[p[0]*sc2,p[1]*sc2,p[2]*sc2];
+      q=rX(q,-t*.5+pmy*.3);q=rY(q,-t*.8+pmx*.2);q=rZ(q,t*.2);
+      return proj(q,ox2,oy2,280,5);
+    });
+    cubeE.forEach(([a,b])=>{
+      const z=(cv[a][2]+cv[b][2])/2;
+      const al=Math.max(0,Math.min(.7,(z/sc2+1)/2));
+      ctx.beginPath();ctx.moveTo(cv[a][0],cv[a][1]);ctx.lineTo(cv[b][0],cv[b][1]);
+      ctx.strokeStyle=`rgba(61,217,197,${al*.65})`;ctx.lineWidth=.7;ctx.stroke();
+    });
+
+    // --- OBJECT 3: Octahedron (bottom) ---
+    const ox3=W*.78,oy3=H*.75,sc3=40;
+    const ov=octV.map(p=>{
+      let q=[p[0]*sc3,p[1]*sc3,p[2]*sc3];
+      q=rY(q,t*1.2+pmx*.4);q=rX(q,t*.6);
+      return proj(q,ox3,oy3,260,5);
+    });
+    octE.forEach(([a,b])=>{
+      const z=(ov[a][2]+ov[b][2])/2;
+      const al=Math.max(0,Math.min(.65,(z/sc3+1)/2));
+      ctx.beginPath();ctx.moveTo(ov[a][0],ov[a][1]);ctx.lineTo(ov[b][0],ov[b][1]);
+      ctx.strokeStyle=`rgba(124,108,220,${al*.6})`;ctx.lineWidth=.7;ctx.stroke();
+    });
+    ov.forEach(p=>{
+      const al=Math.max(0,(p[2]/sc3+1)/2);
+      if(al>.3){ctx.beginPath();ctx.arc(p[0],p[1],1,0,Math.PI*2);ctx.fillStyle=`rgba(124,108,220,${al*.7})`;ctx.fill()}
+    });
+
+    // --- OBJECT 4: Second smaller icosahedron (bottom left of scene) ---
+    const ox4=W*.45,oy4=H*.7,sc4=35;
+    const iv4=ico.v.map(p=>{
+      let q=[p[0]*sc4,p[1]*sc4,p[2]*sc4];
+      q=rZ(q,t*.9);q=rX(q,-t*.4+pmy*.2);
+      return proj(q,ox4,oy4,260,5);
+    });
+    ico.edges.forEach(([a,b])=>{
+      const z=(iv4[a][2]+iv4[b][2])/2;
+      const al=Math.max(0,Math.min(.5,(z/sc4+1)/2));
+      ctx.beginPath();ctx.moveTo(iv4[a][0],iv4[a][1]);ctx.lineTo(iv4[b][0],iv4[b][1]);
+      ctx.strokeStyle=`rgba(200,169,110,${al*.45})`;ctx.lineWidth=.6;ctx.stroke();
+    });
+
+    // --- Floating data particles ---
+    const pt=Date.now()/1000;
+    for(let i=0;i<12;i++){
+      const px=W*(.4+.5*Math.sin(pt*.3+i*2.1));
+      const py=H*(.1+.8*Math.abs(Math.sin(pt*.2+i*1.7)));
+      const r=Math.sin(pt+i)*.5+1;
+      const cols=['rgba(200,169,110,','rgba(61,217,197,','rgba(124,108,220,'];
+      ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);
+      ctx.fillStyle=cols[i%3]+(.15+.1*Math.sin(pt+i))+')';ctx.fill();
+    }
+
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// ══════════ COUNTER ANIMATION ══════════
+let counted=false;
+new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!counted){
+    counted=true;
+    document.querySelectorAll('.pn[data-val]').forEach(el=>{
+      const target=parseInt(el.dataset.val),suf=el.dataset.suf||'';
+      let n=0;const step=target/60;
+      const iv=setInterval(()=>{n=Math.min(n+step,target);el.innerHTML=Math.round(n)+'<span class="a">'+suf+'</span>';if(n>=target)clearInterval(iv)},18);
+    });
+  }
+},{threshold:.3}).observe(document.getElementById('proof'));
+
+// ══════════ CHATBOT ══════════
+const GROQ_KEY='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';
+const GROQ_URL='https://api.groq.com/openai/v1/chat/completions';
+const SYSTEM_CTX=`You are a concise, professional AI assistant embedded in Varun Kabra's personal portfolio website. Answer questions about Varun only. Be sharp, factual, and confident - 2 to 4 sentences maximum. Use specific numbers and facts. Never say "I'm not sure" or "I cannot determine" - if something is clearly inferable from the profile, state it confidently. Only say you don't know if it's genuinely not in the profile at all.
+
+VARUN'S FULL PROFILE:
+
+PERSONAL:
+- Full name: Varun Kabra
+- Currently based: Hyderabad, Telangana, India
+- Email: varunkabra446@gmail.com
+- LinkedIn: linkedin.com/in/varun-kabra-data-scientist
+- GitHub: github.com/vk1309
+- Total experience: ~4 years in AI, ML, Data Engineering, and Management Consulting
+
+WORK EXPERIENCE & GEOGRAPHY:
+1. Goldman Sachs (via Apexon) - Consultant, Data and Strategy (Mar 2025-Present) - Hyderabad, India
+   - Led data strategy for a multi-million-dollar portfolio divestiture, structuring 5,000+ datasets and 25,000+ documents
+   - Partnered with MD-level stakeholders to define enterprise data governance frameworks
+   - Built scalable data integration pipelines, reducing time-to-access critical datasets by ~40%
+   - Designed and deployed AI-driven workflow automation system (meeting intelligence, action tracking)
+   - Reduced manual analysis effort through automated document intelligence
+
+LEADERSHIP HIGHLIGHTS:
+- At Korcomptenz: Drove $1M+ in new client revenue by leading end-to-end RFP strategy and C-level presentations (Fidelity, SBI California)
+- At Northeastern University: Career Peer Advisor and Teaching Assistant - advised 100+ graduate students, led ML/Algorithms lab sessions
+- Consistent pattern of cross-functional leadership: bridges business stakeholders and engineering teams
+- Structured problem-solving under ambiguity: converted short engagements into long-term transformation roadmaps
+- Strong alignment with Franklin Templeton values (client-first, integrity, quality results) and Clarion Partners values (ownership, collaboration, initiative)
+
+2. Korcomptenz - Generative AI & Analytics Engineer (Apr 2024-Mar 2025) - Remote/India
+   - Built semantic search + LLM analytics assistant using FAISS embedding retrieval
+   - Cut analyst query turnaround from 2 days to under 4 hours (12x improvement)
+   - Ran A/B experiments on chunking strategies, embedding models, prompt templates
+
+3. Unilever - Machine Learning Engineer (Jun 2021-Jul 2022) - India
+   - Hybrid forecasting models (attention-LSTM + TFT + XGBoost) improving demand forecast stability by 21%
+   - Fine-tuned HuggingFace BERT models, reducing manual supply chain review by 35%
+
+4. Honeywell - Data Engineer Intern (Feb 2021-Jun 2021) - India
+   - Built return-to-workplace portal (PowerApps + SharePoint) for 100,000+ employees globally
+
+5. PricewaterhouseCoopers (PwC) - Accounting & Finance Analyst Intern (Jun 2020-Aug 2020) - India
+   - SAP ERP financial data analysis, improved reporting accuracy by 15%
+   - GDPR compliance validation across enterprise systems
+
+US EXPERIENCE & EXPOSURE:
+- Varun studied in the United States at Northeastern University in Boston, Massachusetts (Sep 2022-Apr 2024) - this is direct, in-person US experience
+- During his time at Northeastern, he was based in Boston, USA for nearly 2 years
+- He also completed an online program at UT Austin (University of Texas at Austin), a US institution
+- His academic projects (MarketInsight, CDSS, EmoTune) were built during his time in the US at Northeastern
+- So yes - Varun has lived and studied in the USA (Boston) for approximately 2 years
+
+EDUCATION:
+- M.S. Data Science, Northeastern University, Boston, USA (GPA 3.9/4.0, Sep 2022-Apr 2024) - studied in-person in the US
+- Post-Graduate Program in Data Science & Business Analytics, UT Austin (Online, US institution, Feb 2021-Mar 2022)
+- B.Tech Information Technology + Minor in Business Management, Manipal Institute of Technology, India (Jul 2017-Aug 2021)
+
+CERTIFICATIONS:
+- Databricks Certified Data Engineer Associate (verified)
+- Databricks Certified Data Engineer Professional (verified)
+
+TECH STACK:
+- Languages: Python, SQL, R
+- Data Engineering: PySpark, Databricks, Snowflake, Spark SQL, ETL design, batch processing
+- ML/DL: PyTorch, TensorFlow, Scikit-learn, HuggingFace Transformers, XGBoost, BERT, TFT, LSTM
+- LLM & RAG: LangChain, LlamaIndex, LangGraph, FAISS, Chroma, OpenAI/Llama/Mistral, Prompt Engineering
+- Agentic AI: CrewAI, AutoGen, ReAct-style reasoning, multi-agent orchestration
+- MLOps: FastAPI, Docker, Git, reproducibility, versioning
+- Cloud: AWS, Azure, GCP
+- Visualization: Tableau, Power BI
+
+PROJECTS:
+1. MarketInsight - Multi-modal financial forecasting + PPO RL trading agent - >90% directional accuracy, 7,500+ observations
+2. CDSS - Clinical Decision Support on 4M patient records, 93% top-3 diagnostic accuracy, 800+ diseases
+3. EmoTune - Sentiment-driven music recommendation, 90% accuracy, 500K+ Spotify tracks
+
+CAREER GOALS:
+- Open to senior AI/Data Engineering roles globally, particularly in fintech, financial services, and enterprise AI
+- Strong interest in roles at firms like Franklin Templeton, hedge funds, investment banks, and tech companies
+- Comfortable working in US, India, or remotely
+- Responds to enquiries within 24 hours`;
+
+let chatOpen=false,chatHistory=[];
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chat-window').classList.toggle('open',chatOpen)}
+function askQ(btn){document.getElementById('chat-qs').style.display='none';addMsg(btn.textContent,'user');getAIResponse(btn.textContent)}
+function sendMsg(){const inp=document.getElementById('chat-in');const q=inp.value.trim();if(!q)return;inp.value='';document.getElementById('chat-qs').style.display='none';addMsg(q,'user');getAIResponse(q)}
+function addMsg(txt,role){const m=document.getElementById('chat-msgs');const d=document.createElement('div');d.className='msg '+role;d.textContent=txt;m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+function addTyping(){const m=document.getElementById('chat-msgs');const d=document.createElement('div');d.className='msg typing';d.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+async function getAIResponse(question){
+  const typing=addTyping();
+  chatHistory.push({role:'user',content:question});
+  try{
+    const res=await fetch(GROQ_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROQ_KEY},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'system',content:SYSTEM_CTX},...chatHistory],max_tokens:300,temperature:0.4})});
+    if(!res.ok){const e=await res.text();throw new Error(e)}
+    const data=await res.json();
+    const reply=data?.choices?.[0]?.message?.content;
+    if(reply){chatHistory.push({role:'assistant',content:reply});typing.remove();addMsg(reply,'bot')}
+    else throw new Error('no reply');
+  }catch(e){chatHistory.pop();typing.remove();console.error(e);addMsg('Reach Varun directly at varunkabra446@gmail.com - he responds within 24 hours.','bot')}
+}
+</script>
+</body>
+</html>
